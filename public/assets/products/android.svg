@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460">
+  <rect x="121" y="45" width="207" height="390" rx="26" fill="#815423" opacity=".28"/>
+  <rect x="400" y="28" width="207" height="390" rx="26" fill="#815423" opacity=".28"/>
+  <rect x="111" y="35" width="207" height="390" rx="26" fill="#3a2c24"/>
+  <rect x="118" y="42" width="193" height="376" rx="21" fill="#fff8e8"/>
+  <rect x="390" y="18" width="207" height="390" rx="26" fill="#3a2c24"/>
+  <rect x="397" y="25" width="193" height="376" rx="21" fill="#f2e1bd"/>
+  <circle cx="214" cy="53" r="3" fill="#3a2c24"/>
+  <circle cx="493" cy="36" r="3" fill="#3a2c24"/>
+  <g fill="#493829" font-family="system-ui,sans-serif">
+    <g font-size="8" font-weight="650">
+      <text x="133" y="60">9:41</text><text x="411" y="43">9:41</text>
+    </g>
+    <path d="M276 55h17m-14 3h14m265-20h15m-12 3h12" fill="none" stroke="#493829" stroke-width="1.5"/>
+    <text x="134" y="90" font-size="9" letter-spacing="1.4">SAMPLE COLLECTION</text>
+    <text x="133" y="119" font-family="Georgia,serif" font-size="26">Saved items</text>
+    <rect x="132" y="137" width="165" height="118" rx="7" fill="#b95033"/>
+    <path d="M170 225c27-2 53-38 72-45 17-6 28-7 44-2m-116 48c20 0 45-1 65 2s34 5 51 2m-69-18c24-20 49-54 69-51" fill="none" stroke="#efaa77" stroke-width="1.4"/>
+    <circle cx="250" cy="187" r="25" fill="none" stroke="#efaa77"/>
+    <text x="145" y="158" fill="#fff1d9" font-size="9" letter-spacing="1">OPEN RECENT</text>
+    <text x="145" y="242" fill="#fff5e5" font-family="Georgia,serif" font-size="17">Field notes</text>
+    <g fill="#e8d8bb">
+      <rect x="132" y="270" width="35" height="32" rx="3"/><rect x="132" y="313" width="35" height="32" rx="3"/>
+    </g>
+    <g font-size="11" font-weight="600">
+      <text x="177" y="283">Reading list</text><text x="177" y="326">Loose pages</text>
+    </g>
+    <g font-size="9">
+      <text x="177" y="296">Saved collection</text><text x="177" y="339">Personal notes</text>
+      <text x="136" y="385">Collection</text><text x="205" y="385">Search</text><text x="261" y="385">Profile</text>
+    </g>
+    <path d="M132 365h165m-107 40h48" stroke="#866847" fill="none"/>
+
+    <text x="413" y="70" font-size="10">← Collection</text>
+    <rect x="412" y="87" width="163" height="98" rx="5" fill="#d18d48"/>
+    <g fill="none" stroke="#89472d">
+      <path d="M425 171c31-2 42-35 67-45 24-10 38-12 69-5m-93 50c34-2 57-32 94-33"/>
+      <circle cx="520" cy="119" r="20"/>
+    </g>
+    <text x="412" y="208" font-size="9" letter-spacing="1.2">SAMPLE READER</text>
+    <text x="411" y="237" font-family="Georgia,serif" font-size="29">Field notes</text>
+    <text x="413" y="260" font-size="10">A saved item, ready to revisit.</text>
+    <g stroke="#ad906a" fill="none">
+      <path d="M413 281h154m-154 12h147m-147 12h154m-154 12h115m-115 23h152m-152 12h127m-74 36h48"/>
+    </g>
+  </g>
+</svg>

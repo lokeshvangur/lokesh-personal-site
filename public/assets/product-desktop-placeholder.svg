@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <title>Desktop product screenshot placeholder, not a real interface</title>
+  <style>
+    .paper { fill: #f8f5ed; } .rule { stroke: #d6d0c2; }
+    .title { fill: #494a3a; } .label { fill: #6e685a; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #292d25; } .rule { stroke: #4d5444; }
+      .title { fill: #e4e6d9; } .label { fill: #b4b7a6; }
+    }
+  </style>
+  <rect class="paper" width="960" height="600"/>
+  <path class="rule" d="M0 52H960"/>
+  <text class="label" x="26" y="33" font-family="Arial, sans-serif" font-size="16">product-screen.png</text>
+  <text class="title" x="480" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="40">Desktop screenshot</text>
+  <text class="label" x="480" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="18">Image placeholder</text>
+  <text class="label" x="26" y="570" font-family="Arial, sans-serif" font-size="16">Desktop capture</text>
+  <text class="label" x="934" y="570" text-anchor="end" font-family="Arial, sans-serif" font-size="16">16 : 10</text>
+</svg>

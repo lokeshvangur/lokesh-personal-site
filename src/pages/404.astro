@@ -1,0 +1,26 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import '../styles/app.css';
+import { getSettings } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+
+const env = Astro.locals.env;
+const settings = await getSettings(env);
+const labels = labelsFrom(settings['ui.labels']);
+Astro.response.status = 404;
+---
+
+<PublicLayout title="Not found" railLabel="404">
+  <main class="interior-main" id="main" tabindex="-1">
+    <header class="in-masthead">
+      <p class="eyebrow"><span>404</span> {labels['notfound.eyebrow']}</p>
+      <h1 class="in-title">{labels['notfound.title']}</h1>
+      <div class="in-masthead-foot">
+        <p class="in-deck">{labels['notfound.body']}</p>
+        <div class="in-meta">
+          <a class="text-link" href="/">{labels['nav.home']} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+  </main>
+</PublicLayout>

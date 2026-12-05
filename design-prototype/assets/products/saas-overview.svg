@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570">
+  <rect width="960" height="570" fill="#f9f7f0"/>
+  <path fill="#181e32" d="M0 0h191v570H0z"/>
+  <path fill="#ecebe6" d="M191 51h769v1H191z"/>
+  <rect x="22" y="22" width="26" height="26" rx="6" fill="#bfc8ff"/>
+  <path d="M29 38l6-9 6 9m-9-3h6" fill="none" stroke="#263881" stroke-width="1.7"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="58" y="40" fill="#f9f7f0" font-size="14" font-weight="630">Workspace</text>
+    <text x="23" y="91" fill="#9fa9c6" font-size="10" letter-spacing="1.6">WORKSPACE</text>
+    <rect x="14" y="106" width="162" height="34" rx="4" fill="#303a59"/>
+    <g fill="none" stroke="#b7c2e7" stroke-width="1.4">
+      <rect x="25" y="119" width="10" height="9" rx="1"/>
+      <path d="M25 157h10v9H25zm3-3h4m-7 39h10m-10 4h10m-10 4h7m-7 29h10v10H25zm3 13h4"/>
+    </g>
+    <g x="44" fill="#e3e6f6" font-size="12">
+      <text x="44" y="127">Overview</text><text x="44" y="166">Workflows</text>
+      <text x="44" y="202">Activity</text><text x="44" y="240">Settings</text>
+    </g>
+    <path d="M22 511h146" stroke="#444b62"/>
+    <circle cx="34" cy="536" r="10" fill="#aab6f4"/>
+    <text x="53" y="540" fill="#e2e5f5" font-size="11">Sample workspace</text>
+
+    <text x="217" y="32" fill="#42465a" font-size="12">Workspace / Overview</text>
+    <text x="930" y="32" fill="#56596a" font-size="10" text-anchor="end" letter-spacing="1.3">ILLUSTRATIVE DATA</text>
+    <text x="219" y="100" fill="#202541" font-size="29" font-weight="650">Workspace overview</text>
+    <text x="220" y="125" fill="#626779" font-size="13">Pick up where you left off.</text>
+    <rect x="816" y="86" width="115" height="34" rx="5" fill="#2d46c5"/>
+    <text x="873" y="108" fill="#fff" font-size="12" text-anchor="middle">+ New workflow</text>
+
+    <rect x="219" y="152" width="712" height="132" rx="7" fill="#e5e9ff"/>
+    <text x="240" y="183" fill="#3d50a5" font-size="10" letter-spacing="1.5">WORKFLOW MAP</text>
+    <text x="240" y="222" fill="#222c5b" font-size="23" font-weight="650">From idea to review</text>
+    <text x="241" y="247" fill="#4f5879" font-size="12">A shared view of the work in progress.</text>
+    <g fill="none" stroke="#6376db" stroke-width="1.5">
+      <path d="M583 225h52l33-43h74l42 57h47m-163-57v61h32m84-4 16-57h46m-98 0h52"/>
+      <circle cx="583" cy="225" r="6" fill="#e5e9ff"/><circle cx="668" cy="182" r="7" fill="#8294ee"/>
+      <circle cx="742" cy="182" r="8" fill="#2d46c5"/><circle cx="784" cy="239" r="6" fill="#e5e9ff"/>
+      <circle cx="846" cy="182" r="6" fill="#b6c2ff"/><circle cx="831" cy="239" r="5" fill="#e5e9ff"/>
+      <circle cx="700" cy="243" r="5" fill="#b6c2ff"/>
+    </g>
+
+    <text x="219" y="324" fill="#202541" font-size="17" font-weight="640">Workflows</text>
+    <text x="737" y="324" fill="#202541" font-size="17" font-weight="640">Next steps</text>
+    <rect x="219" y="344" width="491" height="182" rx="6" fill="#fff" stroke="#deded8"/>
+    <path d="M219 380h491m-491 49h491m-491 49h491" stroke="#e7e7e2"/>
+    <g fill="#565b70" font-family="monospace" font-size="10" letter-spacing="1">
+      <text x="236" y="367">WORKFLOW</text><text x="505" y="367">STAGE</text><text x="626" y="367">OWNER</text>
+    </g>
+    <g fill="#272e48" font-size="12">
+      <text x="257" y="409">Intake review</text><text x="257" y="458">Release checklist</text>
+      <text x="257" y="507">Feedback triage</text>
+    </g>
+    <g fill="#97a6ef"><circle cx="240" cy="405" r="5"/><circle cx="240" cy="454" r="5"/><circle cx="240" cy="503" r="5"/></g>
+    <g fill="#e9edff"><rect x="501" y="393" width="72" height="23" rx="4"/><rect x="501" y="442" width="72" height="23" rx="4"/></g>
+    <rect x="501" y="491" width="72" height="23" rx="4" fill="#eeeae1"/>
+    <g fill="#34448e" font-size="10">
+      <text x="511" y="408">In review</text><text x="511" y="457">In progress</text><text x="511" y="506">Draft</text>
+    </g>
+    <g fill="#677190"><circle cx="641" cy="405" r="8"/><circle cx="641" cy="454" r="8"/><circle cx="641" cy="503" r="8"/></g>
+    <rect x="737" y="344" width="194" height="182" rx="6" fill="#fff" stroke="#deded8"/>
+    <g fill="none" stroke="#6f7cc3">
+      <rect x="751" y="361" width="11" height="11" rx="2"/><rect x="751" y="397" width="11" height="11" rx="2"/>
+      <rect x="751" y="433" width="11" height="11" rx="2"/>
+    </g>
+    <g fill="#3e455e" font-size="11">
+      <text x="771" y="370">Review the intake</text><text x="771" y="406">Assign an owner</text><text x="771" y="442">Share the workspace</text>
+      <text x="751" y="500" fill="#2d46c5">Open checklist →</text>
+    </g>
+  </g>
+</svg>

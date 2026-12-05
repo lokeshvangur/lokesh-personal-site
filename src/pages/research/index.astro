@@ -1,0 +1,55 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import '../../styles/app.css';
+import '../../styles/collection.css';
+import { getPage, getSettings, listPublished } from '../../lib/content';
+import { labelsFrom } from '../../lib/labels';
+import { collections } from '../../lib/collections';
+import { stringValue, previewRequested } from '../../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const [page, settings, writing] = await Promise.all([getPage(env, 'research', preview), getSettings(env), listPublished(env, 'writing')]);
+const labels = labelsFrom(settings['ui.labels']);
+const deck = page ? stringValue(page.data, 'deck', '') : '';
+const note = page ? stringValue(page.data, 'note', '') : '';
+const counts = Object.fromEntries(collections.map((collection) => [collection.key, writing.filter((entry) => entry.data.collection === collection.key).length]));
+---
+
+<PublicLayout title={page?.title || labels['nav.research']} description={deck} railLabel={labels['nav.research']} bodyClass="interior-page">
+  <main class="interior-main" id="main" tabindex="-1">
+    <header class="in-masthead" data-rail-label={labels['nav.research']}>
+      <p class="eyebrow"><span>03</span> {labels['nav.research']}</p>
+      <h1 class="in-title">{page?.title || labels['nav.research']}</h1>
+      <div class="in-masthead-foot">
+        <p class="in-deck">{deck}</p>
+        <div class="in-meta">
+          <span>{writing.length} {writing.length === 1 ? 'entry' : 'entries'}</span>
+          {note && <span>{note}</span>}
+        </div>
+      </div>
+    </header>
+
+    <section class="rs-collections" aria-labelledby="collections-title" data-rail-label={labels['research.collections']}>
+      <header class="in-section-head">
+        <div>
+          <p class="eyebrow"><span>01</span> {labels['research.collections']}</p>
+          <h2 id="collections-title">{labels['research.waysIn']}</h2>
+        </div>
+      </header>
+      <div class="rs-collection-list">
+        {collections.map((collection, index) => (
+          <a class="rs-collection" href={`/research/${collection.slug}`}>
+            <span class="rs-collection-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="rs-collection-body">
+              <h3>{collection.title}</h3>
+              <span class="rs-collection-desc">{collection.description}</span>
+            </span>
+            <span class="rs-collection-meta">{counts[collection.key]} {counts[collection.key] === 1 ? 'entry' : 'entries'}<br>{labels['research.entries']}</span>
+            <span class="rs-collection-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</PublicLayout>

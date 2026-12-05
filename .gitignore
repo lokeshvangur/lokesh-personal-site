@@ -1,0 +1,26 @@
+# Local dependencies
+node_modules/
+
+# Generated build output
+dist/
+.astro/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+
+# Secrets and local environment
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.secrets
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db

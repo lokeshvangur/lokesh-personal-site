@@ -1,0 +1,83 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { getSettings } from '../../lib/content';
+import { defaultLabels, labelsFrom } from '../../lib/labels';
+
+const env = Astro.locals.env;
+const settings = await getSettings(env);
+const labels = labelsFrom(settings['ui.labels']);
+const saved = Astro.url.searchParams.get('saved');
+---
+
+<AdminLayout title="Settings" section="Site" description="Identity, destinations and the small interface words used across the site.">
+  {saved && <p class="admin-callout" role="status">Settings saved.</p>}
+
+  <form method="post" action="/api/settings">
+    <section class="admin-card">
+      <div class="admin-card-head"><h2>Identity</h2><p>Public</p></div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="set-name">Name</label>
+          <input id="set-name" type="text" name="site.name" value={settings['site.name'] || ''} required>
+        </div>
+        <div class="admin-field">
+          <label for="set-tagline">Tagline</label>
+          <input id="set-tagline" type="text" name="site.tagline" value={settings['site.tagline'] || ''}>
+        </div>
+        <div class="admin-field admin-field--full">
+          <label for="set-description">Description</label>
+          <textarea id="set-description" name="site.description" rows="3">{settings['site.description'] || ''}</textarea>
+          <small>Used in page metadata and as the biography opening on Home.</small>
+        </div>
+        <div class="admin-field">
+          <label for="set-email">Email address</label>
+          <input id="set-email" type="email" name="site.email" value={settings['site.email'] || ''}>
+        </div>
+        <div class="admin-field">
+          <label class="admin-check" style="margin-top: 22px;">
+            <input type="checkbox" name="site.email_public" checked={settings['site.email_public'] === 'true'}>
+            Show the email address publicly
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <div class="admin-card-head"><h2>Destinations</h2><p>Profiles and links</p></div>
+      <div class="admin-grid">
+        <div class="admin-field"><label for="set-x">X</label><input id="set-x" type="url" name="social.x" value={settings['social.x'] || ''}></div>
+        <div class="admin-field"><label for="set-linkedin">LinkedIn</label><input id="set-linkedin" type="url" name="social.linkedin" value={settings['social.linkedin'] || ''}></div>
+        <div class="admin-field"><label for="set-github">GitHub</label><input id="set-github" type="url" name="social.github" value={settings['social.github'] || ''}></div>
+        <div class="admin-field"><label for="set-instagram">Instagram</label><input id="set-instagram" type="url" name="social.instagram" value={settings['social.instagram'] || ''}></div>
+        <div class="admin-field"><label for="set-gh-user">GitHub username</label><input id="set-gh-user" type="text" name="github.username" value={settings['github.username'] || ''}></div>
+        <div class="admin-field"><label for="set-resume">Résumé URL</label><input id="set-resume" type="url" name="resume.url" value={settings['resume.url'] || ''}><small>Leave empty to show “PDF pending”.</small></div>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <div class="admin-card-head"><h2>Interface labels</h2><p>Every visible heading and button word</p></div>
+      <div class="admin-field admin-field--full">
+        <label for="set-labels">Labels JSON</label>
+        <textarea id="set-labels" class="admin-json" name="ui.labels" spellcheck="false">{JSON.stringify(labels, null, 2)}</textarea>
+        <small>Every interface label on the public site. Edit any value; remove a key to return to its built-in default. {Object.keys(defaultLabels).length} labels.</small>
+      </div>
+    </section>
+
+    <div class="admin-actions"><button class="admin-button" type="submit">Save settings</button></div>
+  </form>
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>Export</h2><p>Backup</p></div>
+    <p class="admin-note">Download every page, entry, setting and media record as JSON. Media files themselves can be opened and saved from the media library.</p>
+    <a class="admin-button admin-button--quiet" href="/api/export" style="margin-top: 12px;">Export content JSON</a>
+  </section>
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>GitHub data</h2><p>Public profile and repositories</p></div>
+    <p class="admin-note">Refresh the cached GitHub profile and repositories. A contribution calendar needs a GitHub token configured in the server environment.</p>
+    <form method="post" action="/api/github/refresh">
+      <input type="hidden" name="redirect" value="/admin/settings">
+      <button class="admin-button admin-button--quiet" type="submit">Refresh GitHub data</button>
+    </form>
+  </section>
+</AdminLayout>

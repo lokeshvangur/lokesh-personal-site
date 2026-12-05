@@ -1,0 +1,89 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import '../styles/app.css';
+import '../styles/experience.css';
+import { getPage, getSettings, listPublished } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+import { renderTiptap } from '../lib/render';
+import { stringValue, previewRequested } from '../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const [page, settings, entries] = await Promise.all([getPage(env, 'experience', preview), getSettings(env), listPublished(env, 'experience')]);
+const labels = labelsFrom(settings['ui.labels']);
+const deck = page ? stringValue(page.data, 'deck', '') : '';
+const lead = settings['site.description'] || deck;
+const resumeUrl = settings['resume.url'] || '';
+---
+
+<PublicLayout title={page?.title || labels['nav.experience']} description={deck} railLabel={labels['nav.experience']} bodyClass="interior-page">
+  <main class="interior-main" id="main" tabindex="-1">
+    <header class="in-masthead" data-rail-label={labels['nav.experience']}>
+      <p class="eyebrow"><span>04</span> {labels['nav.experience']}</p>
+      <h1 class="in-title">{page?.title || labels['nav.experience']}</h1>
+      <div class="in-masthead-foot">
+        <p class="in-deck">{deck}</p>
+        <div class="in-meta">
+          <span>{entries.length} {entries.length === 1 ? labels['common.entry'] : labels['common.entries']}</span>
+          <a class="text-link" href="#work">{labels['experience.work']} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+
+    <p class="xp-lead">{lead}</p>
+
+    <section class="in-section xp-work" id="work" aria-labelledby="work-title" data-rail-label={labels['experience.work']}>
+      <header class="in-section-head">
+        <h2 id="work-title">{labels['experience.work']}</h2>
+      </header>
+
+      {entries.length ? (
+        <div class="xp-list">
+          {entries.map((entry, index) => (
+            <article class="xp-entry">
+              <div class="xp-entry-side">
+                <span class="xp-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="xp-period">{stringValue(entry.data, 'period', '')}</span>
+              </div>
+              <div class="xp-entry-body">
+                <h3>{entry.title}</h3>
+                {stringValue(entry.data, 'organisation') && <p class="xp-org">{stringValue(entry.data, 'organisation')}</p>}
+                {stringValue(entry.data, 'summary') && <p class="xp-summary">{stringValue(entry.data, 'summary')}</p>}
+                <details class="xp-more">
+                  <summary>{labels['experience.lessons']}</summary>
+                  <div class="xp-more-body">
+                    <dl class="xp-notes">
+                      {stringValue(entry.data, 'built') && <div><dt>{labels['experience.built']}</dt><dd>{stringValue(entry.data, 'built')}</dd></div>}
+                      {stringValue(entry.data, 'worked') && <div><dt>{labels['experience.worked']}</dt><dd>{stringValue(entry.data, 'worked')}</dd></div>}
+                      {stringValue(entry.data, 'failed') && <div><dt>{labels['experience.failed']}</dt><dd>{stringValue(entry.data, 'failed')}</dd></div>}
+                      {stringValue(entry.data, 'learned') && <div><dt>{labels['experience.learned']}</dt><dd>{stringValue(entry.data, 'learned')}</dd></div>}
+                    </dl>
+                    {entry.body.content?.length ? <div class="prose" set:html={renderTiptap(entry.body)} /> : null}
+                  </div>
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-no" aria-hidden="true">00</p>
+          <div>
+            <h3>{labels['experience.empty']}</h3>
+            <p>{lead}</p>
+          </div>
+        </div>
+      )}
+    </section>
+
+    <section class="xp-resume" id="resume" aria-labelledby="resume-title">
+      <div>
+        <h2 id="resume-title">{labels['experience.resume']}</h2>
+        <p>{labels['experience.resumeNote']}</p>
+      </div>
+      {resumeUrl
+        ? <a class="xp-resume-status" href={resumeUrl} target="_blank" rel="noopener noreferrer">{labels['experience.downloadResume']} ↗</a>
+        : <span class="xp-resume-status">{labels['experience.resumePending']}</span>}
+    </section>
+  </main>
+</PublicLayout>

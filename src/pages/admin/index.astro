@@ -1,0 +1,68 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { countContent, getSettings, listMedia } from '../../lib/content';
+import { siteName } from '../../lib/site';
+
+const env = Astro.locals.env;
+const settings = await getSettings(env);
+const counts = Object.fromEntries(await Promise.all(
+  ['page', 'product', 'writing', 'experience', 'person', 'community', 'repository', 'contribution'].map(async (type) => [type, await countContent(env, type)])
+)) as Record<string, Record<string, number>>;
+const media = await listMedia(env);
+const totalPublished = Object.values(counts).reduce((sum, count) => sum + (count.published ?? 0), 0);
+const totalDrafts = Object.values(counts).reduce((sum, count) => sum + (count.draft ?? 0), 0);
+const tiles = [
+  { href: '/admin/page', label: 'Pages', value: counts.page.published ?? 0 },
+  { href: '/admin/product', label: 'Products', value: counts.product.published ?? 0 },
+  { href: '/admin/writing', label: 'Writing', value: counts.writing.published ?? 0 },
+  { href: '/admin/experience', label: 'Experience', value: counts.experience.published ?? 0 },
+  { href: '/admin/person', label: 'People', value: counts.person.published ?? 0 },
+  { href: '/admin/media', label: 'Media', value: media.length }
+];
+---
+
+<AdminLayout title="Dashboard" description={`Private editing for ${siteName(settings)}. Changes stay private until you publish them.`}>
+  <div class="admin-dashboard">
+    {tiles.map((tile) => (
+      <a class="admin-tile" href={tile.href}>
+        <b>{tile.value}</b>
+        <span>{tile.label}</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="admin-callout">
+    <p><strong>{totalPublished}</strong> published items and <strong>{totalDrafts}</strong> drafts across the site. Everything is edited from here and stored on Cloudflare.</p>
+    <div class="admin-tools">
+      <a class="admin-button" href="/admin/page">Edit pages</a>
+      <a class="admin-button admin-button--quiet" href="/admin/settings">Site settings</a>
+    </div>
+  </div>
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>Start here</h2><p>Daily workflow</p></div>
+    <div class="admin-grid">
+      <div>
+        <p class="admin-note">Edit the words on a page, then save a draft or publish.</p>
+        <a class="admin-button" href="/admin/page" style="margin-top: 10px;">Open pages</a>
+      </div>
+      <div>
+        <p class="admin-note">Write a research entry. It appears in its collection once published.</p>
+        <a class="admin-button" href="/admin/writing/new" style="margin-top: 10px;">New writing</a>
+      </div>
+      <div>
+        <p class="admin-note">Upload a portrait, logo or screenshot before using it in an entry.</p>
+        <a class="admin-button" href="/admin/media" style="margin-top: 10px;">Open media</a>
+      </div>
+      <div>
+        <p class="admin-note">Update your name, social links, GitHub handle and interface labels.</p>
+        <a class="admin-button" href="/admin/settings" style="margin-top: 10px;">Open settings</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>Private by default</h2><p>Access</p></div>
+    <p class="admin-note">Only the GitHub account configured as the owner can open this studio. Visitors see published pages, never drafts or the editor.</p>
+  </section>
+</AdminLayout>

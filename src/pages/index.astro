@@ -1,0 +1,147 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import '../styles/app.css';
+import { getPage, getSettings, listPublished } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+import { renderTiptap } from '../lib/render';
+import { resolveMediaUrl, resolveMediaUrls, siteName, socialLinks, stringValue, previewRequested } from '../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const [page, settings] = await Promise.all([getPage(env, 'home', preview), getSettings(env)]);
+const labels = labelsFrom(settings['ui.labels']);
+const name = siteName(settings);
+const socials = socialLinks(settings);
+const portrait = await resolveMediaUrl(env, page?.data.portrait);
+const products = (await listPublished(env, 'product'))
+  .filter((product) => product.data.featured === true)
+  .slice(0, 4);
+const withMedia = await Promise.all(products.map(async (product) => {
+  const gallery = await resolveMediaUrls(env, product.data.gallery);
+  const logo = await resolveMediaUrl(env, product.data.logo);
+  return { ...product, image: logo || gallery[0] || '', imageAlt: stringValue(product.data, 'summary') || product.title };
+}));
+const biography = page ? renderTiptap(page.body) : '';
+const deck = page ? stringValue(page.data, 'deck', settings['site.tagline'] ?? '') : settings['site.tagline'] ?? '';
+const intro = page ? stringValue(page.data, 'intro', '') : '';
+const bioOpening = settings['site.description'] || deck;
+---
+
+<PublicLayout title={name} description={settings['site.description']} railLabel={labels['home.introduction']}>
+  <main id="main" tabindex="-1">
+    <section class="cover" aria-labelledby="cover-title" data-rail-label={labels['home.introduction']}>
+      <div class="cover-grid">
+        <div class="cover-head" data-reveal>
+          <p class="eyebrow"><span>01</span> {page ? stringValue(page.data, 'eyebrow', labels['home.introduction']) : labels['home.introduction']}</p>
+          <h1 id="cover-title" class="cover-name"><span>{page?.title || name}</span></h1>
+        </div>
+
+        <div class="cover-lede" data-reveal style="--delay: 120ms">
+          <p>{deck}</p>
+          {intro && <p>{intro}</p>}
+        </div>
+
+        <figure class="frontispiece" data-reveal style="--delay: 240ms">
+          <div class="plate plate--portrait" role="img" aria-label={labels['home.portraitPending']}>
+            {portrait
+              ? <img class="plate-image" src={portrait} alt={name} width="800" height="1000">
+              : <><span class="plate-mark" aria-hidden="true">+</span><span class="plate-text">{labels['home.portraitPending']}</span><span class="plate-no" aria-hidden="true">01</span></>}
+          </div>
+          <figcaption>{portrait ? name : `${labels['home.figure']} — ${labels['home.portraitPending']}`}</figcaption>
+        </figure>
+
+        <div class="cover-social" data-reveal style="--delay: 360ms">
+          <nav class="social" aria-label="Social profiles">
+            {socials.map((social) => <a href={social.url} target="_blank" rel="me noopener noreferrer">{social.label} <span aria-hidden="true">↗</span></a>)}
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="biography" aria-labelledby="bio-title" data-rail-label={labels['home.biography']}>
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span>02</span> {labels['home.biography']}</p>
+      </div>
+      <div class="bio-grid">
+        <div class="bio-copy">
+          <h2 class="bio-opening" id="bio-title" data-reveal>{bioOpening}</h2>
+          <div class="bio-prose" data-reveal style="--delay: 100ms">
+            {biography ? <div class="prose" set:html={biography} /> : <p>{intro || deck}</p>}
+          </div>
+        </div>
+        <aside class="bio-margin" data-reveal style="--delay: 160ms">
+          <p class="margin-label">{labels['common.elsewhere'] ?? 'Elsewhere'}</p>
+          <p class="pending-link">{settings['github.username'] ? `github.com/${settings['github.username']}` : ''}</p>
+          <a class="text-link" href="/experience">{labels['nav.experience']} <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/research">{labels['nav.research']} <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="products" aria-labelledby="products-title" data-rail-label={labels['nav.products']}>
+      <div class="products-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span>03</span> {labels['home.selectedWork']}</p>
+          <h2 id="products-title">{labels['nav.products']}</h2>
+        </div>
+        <div class="products-meta">
+          <a class="text-link" href="/products">{labels['home.allProducts']} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      {withMedia.length ? (
+        <ol class="product-list">
+          {withMedia.map((product, index) => (
+            <li class={`product${index === 0 ? ' is-open' : ''}`}>
+              <h3>
+                <button class="product-toggle" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`home-product-${product.id}`} data-preview={product.imageAlt}>
+                  <span class="product-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span class="product-name">{product.title}</span>
+                  <span class="product-summary">{stringValue(product.data, 'summary')}</span>
+                  <span class="product-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class={`product-body${index === 0 ? ' is-open' : ''}`} id={`home-product-${product.id}`}>
+                <div class="product-body-inner">
+                  <div class="product-spread">
+                    <figure class="product-figure">
+                      {product.image
+                        ? <img src={product.image} alt={product.imageAlt} loading="lazy" width="960" height="600">
+                        : <div class="plate plate--product" role="img" aria-label="Product image pending"><span class="plate-mark" aria-hidden="true">+</span><span class="plate-text">Screenshot<br>pending</span></div>}
+                    </figure>
+                    <div class="product-detail">
+                      <div class="prose" set:html={renderTiptap(product.body)} />
+                      <p class="product-links">
+                        {typeof product.data.url === 'string' && product.data.url && <a class="text-link" href={product.data.url} target="_blank" rel="noopener noreferrer">{labels['products.visit']} <span aria-hidden="true">↗</span></a>}
+                        <a class="text-link" href={`/products/${product.slug}`}>{labels['products.details']} <span aria-hidden="true">↗</span></a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-no" aria-hidden="true">00</p>
+          <div>
+            <h3>{labels['products.empty']}</h3>
+            <p>{labels['home.productsEmpty']}</p>
+            <a class="text-link" href="/products">{labels['nav.products']} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      )}
+    </section>
+  </main>
+
+  <div class="product-preview" aria-hidden="true">
+    <div class="product-preview-inner">
+      <div class="plate">
+        <span class="plate-mark" aria-hidden="true">+</span>
+        <span class="plate-text" data-preview-text></span>
+      </div>
+      <p class="product-preview-caption"><b data-preview-name></b><span>{labels['home.preview']}</span></p>
+    </div>
+  </div>
+</PublicLayout>

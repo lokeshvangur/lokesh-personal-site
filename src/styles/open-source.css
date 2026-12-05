@@ -1,0 +1,306 @@
+/* Aperture / Open source: the profile, the graph, the repositories. */
+
+/* ── GitHub profile ───────────────────────────────────── */
+
+.os-profile {
+  margin-top: clamp(26px, 4vw, 44px);
+  border-top: 1px solid var(--ink);
+}
+
+.os-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.os-handle {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.os-handle span {
+  color: var(--muted);
+}
+
+.os-profile-note {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.os-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+
+.os-stat {
+  padding: 18px 16px 18px 0;
+  border-right: 1px solid var(--rule);
+}
+
+.os-stat:last-child {
+  border-right: 0;
+  padding-left: 16px;
+}
+
+.os-stat:not(:first-child) {
+  padding-left: 16px;
+}
+
+.os-stat-value {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 480;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.os-stat-label {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.os-graph {
+  margin: 0;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.os-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.os-cell {
+  width: 10px;
+  height: 10px;
+  background: var(--rule);
+}
+
+.no-js .os-grid {
+  display: none;
+}
+
+.os-cell[data-level="1"] { background: color-mix(in srgb, var(--accent) 26%, var(--paper)); }
+.os-cell[data-level="2"] { background: color-mix(in srgb, var(--accent) 46%, var(--paper)); }
+.os-cell[data-level="3"] { background: color-mix(in srgb, var(--accent) 70%, var(--paper)); }
+.os-cell[data-level="4"] { background: var(--accent); }
+
+.os-graph figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.os-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.os-legend .os-cell {
+  width: 8px;
+  height: 8px;
+}
+
+.os-profile > .in-placeholder {
+  padding-block: 12px;
+}
+
+/* ── Repositories ─────────────────────────────────────── */
+
+.os-repo-list {
+  margin: clamp(26px, 4vw, 44px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.os-repo {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 150px 22px;
+  gap: clamp(10px, 1.5vw, 20px);
+  align-items: baseline;
+  padding-block: clamp(18px, 2.6vw, 28px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.os-repo-no {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.os-repo h3 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.os-repo p {
+  max-width: 56ch;
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.os-repo-meta {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.os-repo-arrow {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.os-repo:hover h3 {
+  color: var(--accent);
+}
+
+.os-repo:hover .os-repo-arrow {
+  color: var(--accent);
+}
+
+/* ── Contributions ───────────────────────────────────── */
+
+.os-contrib-list {
+  margin: clamp(26px, 4vw, 44px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.os-contrib {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 160px;
+  gap: clamp(10px, 1.5vw, 20px);
+  align-items: baseline;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.os-contrib-no {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.os-contrib-project {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.os-contrib-note {
+  display: block;
+  max-width: 56ch;
+  margin-top: 5px;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.os-contrib-status {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .os-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .os-stat:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .os-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .os-repo {
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+  }
+
+  .os-repo-meta {
+    display: none;
+  }
+
+  .os-contrib {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .os-contrib-status {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (max-width: 540px) {
+  .os-stat {
+    padding-block: 14px;
+  }
+
+  .os-stat-value {
+    font-size: 2rem;
+  }
+
+  .os-graph {
+    padding-block: 16px;
+  }
+}
+
+@media print {
+  .os-grid {
+    overflow: visible;
+  }
+
+  .os-repo,
+  .os-contrib {
+    break-inside: avoid;
+  }
+}

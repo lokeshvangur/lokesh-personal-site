@@ -1,0 +1,59 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import '../../styles/app.css';
+import { getPage, getSettings, listPublished } from '../../lib/content';
+import { labelsFrom } from '../../lib/labels';
+import { resolveMediaUrl, stringValue, previewRequested } from '../../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const [page, settings, products] = await Promise.all([getPage(env, 'products', preview), getSettings(env), listPublished(env, 'product')]);
+const labels = labelsFrom(settings['ui.labels']);
+const withMedia = await Promise.all(products.map(async (product) => ({
+  ...product,
+  image: await resolveMediaUrl(env, product.data.logo)
+})));
+const deck = page ? stringValue(page.data, 'deck', '') : '';
+const note = page ? stringValue(page.data, 'note', '') : '';
+---
+
+<PublicLayout title={page?.title || labels['products.title']} description={deck} railLabel={labels['nav.products']} bodyClass="interior-page">
+  <main class="interior-main" id="main" tabindex="-1">
+    <header class="in-masthead" data-rail-label={labels['nav.products']}>
+      <p class="eyebrow"><span>02</span> {labels['nav.products']}</p>
+      <h1 class="in-title">{page?.title || labels['products.title']}</h1>
+      <div class="in-masthead-foot">
+        <p class="in-deck">{deck}</p>
+        <div class="in-meta">
+          <span>{products.length} {products.length === 1 ? labels['common.product'] : labels['common.products']}</span>
+          {note && <span>{note}</span>}
+        </div>
+      </div>
+    </header>
+
+    {withMedia.length ? (
+      <ol class="entry-list">
+        {withMedia.map((product, index) => (
+          <li>
+            <a class="entry-row" href={`/products/${product.slug}`}>
+              <span class="entry-no">{String(index + 1).padStart(2, '0')}</span>
+              <span>
+                <h2>{product.title}</h2>
+                <p>{stringValue(product.data, 'summary')}</p>
+              </span>
+              <span class="entry-meta">{stringValue(product.data, 'category', 'Product')}<br>{product.published_at ? new Date(product.published_at).getFullYear() : ''}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="empty-state">
+        <p class="empty-no" aria-hidden="true">00</p>
+        <div>
+          <h2>{labels['products.empty']}</h2>
+          <p>{note || labels['home.productsEmpty']}</p>
+        </div>
+      </div>
+    )}
+  </main>
+</PublicLayout>

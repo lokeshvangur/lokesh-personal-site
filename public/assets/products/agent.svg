@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <rect width="960" height="460" fill="#202820"/>
+  <rect y="0" width="960" height="46" fill="#303b2b"/>
+  <path d="M622 46v414m0-334h338" stroke="#52604b"/>
+  <g font-family="monospace" font-size="13">
+    <circle cx="24" cy="23" r="4" fill="#bcd487"/>
+    <text x="38" y="28" fill="#e8eddb" letter-spacing="1.5">RUN INSPECTOR</text>
+    <text x="936" y="28" fill="#cbd7bc" text-anchor="end">ILLUSTRATIVE TRACE</text>
+    <text x="30" y="89" font-size="11" fill="#bcd487" letter-spacing="1.8">TASK / SAMPLE INPUT</text>
+    <text x="30" y="121" font-family="system-ui,sans-serif" font-size="25" font-weight="620" fill="#f4f5e8">Group related notes</text>
+    <text x="30" y="149" fill="#b9c5b2">Draft a short outline and send it to review.</text>
+    <path d="M41 205v167" stroke="#6c8460" stroke-width="2"/>
+    <g fill="#202820" stroke="#b5cb8b" stroke-width="2">
+      <circle cx="41" cy="209" r="7"/><circle cx="41" cy="263" r="7"/>
+      <circle cx="41" cy="317" r="7"/><circle cx="41" cy="371" r="7" fill="#c5dd93"/>
+    </g>
+    <g fill="#e2ebd9">
+      <text x="63" y="214">Read notes</text><text x="63" y="268">Group by topic</text>
+      <text x="63" y="322">Draft outline</text><text x="63" y="376">Request human review</text>
+    </g>
+    <g fill="#bcd487" text-anchor="end">
+      <text x="585" y="214">INPUT</text><text x="585" y="268">TRANSFORM</text>
+      <text x="585" y="322">OUTPUT</text><text x="585" y="376">WAITING</text>
+    </g>
+    <path d="M62 234h523m-523 54h523m-523 54h523" stroke="#414e3d"/>
+    <text x="650" y="88" fill="#bcd487" letter-spacing="1.5">STEP 04 / CHECKPOINT</text>
+    <text x="650" y="112" fill="#e2ebd9">Review requested</text>
+    <text x="650" y="164" fill="#bcd487">Draft outline</text>
+    <g fill="#c9d4c1">
+      <text x="650" y="199">01  Read the source notes</text>
+      <text x="650" y="230">02  Check topic groupings</text>
+      <text x="650" y="261">03  Review the proposed summary</text>
+    </g>
+    <rect x="650" y="300" width="277" height="48" rx="4" fill="#3d4d33"/>
+    <text x="667" y="329" fill="#e8f3d8">Awaiting human input</text>
+    <text x="650" y="402" fill="#b9c5b2">No further steps run before review.</text>
+  </g>
+</svg>

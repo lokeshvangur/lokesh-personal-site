@@ -1,0 +1,56 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { listMedia, mediaUrl } from '../../lib/content';
+
+const env = Astro.locals.env;
+const media = await listMedia(env);
+const saved = Astro.url.searchParams.get('saved');
+---
+
+<AdminLayout title="Media" section="Site" description="Portraits, logos, screenshots and files. Upload once, then choose them in entries.">
+  {saved && <p class="admin-callout" role="status">Media saved.</p>}
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>Upload</h2><p>Images and files</p></div>
+    <form method="post" action="/api/media/upload" enctype="multipart/form-data">
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="media-file">File</label>
+          <input id="media-file" type="file" name="file" required>
+          <small>Images are served from Cloudflare R2. Keep files reasonably small on the free tier.</small>
+        </div>
+        <div class="admin-field">
+          <label for="media-alt">Alt text</label>
+          <input id="media-alt" type="text" name="alt" placeholder="Describe the image">
+        </div>
+      </div>
+      <div class="admin-actions"><button class="admin-button" type="submit">Upload media</button></div>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <div class="admin-card-head"><h2>Library</h2><p>{media.length} files</p></div>
+    {media.length ? (
+      <div class="media-grid">
+        {media.map((item) => (
+          <article class="media-card">
+            {item.content_type.startsWith('image/')
+              ? <img src={mediaUrl(item)} alt={item.alt} loading="lazy" width="320" height="240">
+              : <div style="aspect-ratio: 4/3; display: grid; place-items: center; background: var(--field); font-family: var(--mono); font-size: 9px;">{item.content_type}</div>}
+            <div class="media-card-body">
+              <p>{item.filename}<br>{Math.round(item.size / 1024)} KB · {item.id}</p>
+              <div class="media-card-actions">
+                <a href={mediaUrl(item)} target="_blank" rel="noopener">Open</a>
+                <form method="post" action="/api/media/delete" onsubmit="return confirm('Delete this file? Entries using it will lose the image.');">
+                  <input type="hidden" name="id" value={item.id}>
+                  <input type="hidden" name="redirect" value="/admin/media">
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : <p class="admin-empty">No media yet.</p>}
+  </section>
+</AdminLayout>

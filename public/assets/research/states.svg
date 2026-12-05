@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#5f574a"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#1f3fd0"/>
+    </marker>
+  </defs>
+  <rect width="760" height="460" fill="#f4efe5"/>
+  <g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#5f574a">
+    <text x="28" y="34">STATES / HIDDEN PATHS</text>
+    <text x="732" y="34" text-anchor="end">ILLUSTRATIVE</text>
+  </g>
+  <path d="M28 48h704" stroke="#d7cdbc"/>
+
+  <g font-family="monospace" font-size="9" fill="#1f3fd0" letter-spacing="1.2">
+    <text x="28" y="86">THE PATH MOST PEOPLE SEE</text>
+  </g>
+  <g font-family="monospace" font-size="9" fill="#5f574a" letter-spacing="1.2">
+    <text x="28" y="198">THE PATH THE PRODUCT HIDES</text>
+  </g>
+
+  <g stroke="#5f574a" fill="none" marker-end="url(#arrow)">
+    <path d="M148 116h56"/>
+    <path d="M320 116h56"/>
+    <path d="M492 116h56"/>
+  </g>
+  <g font-family="monospace" font-size="8" fill="#5f574a">
+    <text x="152" y="106">open</text>
+    <text x="324" y="106">resolve</text>
+    <text x="496" y="106">ready</text>
+  </g>
+
+  <g stroke="#1f3fd0" fill="none" marker-end="url(#arrow-accent)" stroke-width="1.4">
+    <path d="M204 172v44h56"/>
+    <path d="M320 238h56"/>
+    <path d="M492 238h56"/>
+    <path d="M576 216v-72h-56"/>
+  </g>
+  <g font-family="monospace" font-size="8" fill="#1f3fd0">
+    <text x="212" y="188">no data</text>
+    <text x="340" y="228">fail</text>
+    <text x="508" y="228">retry</text>
+    <text x="536" y="136">recover</text>
+  </g>
+
+  <g font-family="monospace" font-size="10">
+    <g fill="#fbf8f1" stroke="#17130e" stroke-width="1.2">
+      <rect x="64" y="88" width="84" height="56" rx="3"/>
+      <rect x="204" y="88" width="116" height="56" rx="3"/>
+      <rect x="376" y="88" width="116" height="56" rx="3"/>
+      <rect x="548" y="88" width="116" height="56" rx="3"/>
+      <rect x="204" y="210" width="116" height="56" rx="3"/>
+      <rect x="376" y="210" width="116" height="56" rx="3" fill="#e2e4f8"/>
+      <rect x="548" y="210" width="116" height="56" rx="3"/>
+    </g>
+    <g fill="#17130e">
+      <text x="82" y="122">START</text>
+      <text x="222" y="116">LOADING</text>
+      <text x="394" y="116">CONTENT</text>
+      <text x="566" y="116">READY</text>
+      <text x="222" y="238">EMPTY</text>
+      <text x="394" y="238">ERROR</text>
+      <text x="566" y="238">RETRY</text>
+    </g>
+    <g font-size="8" fill="#5f574a">
+      <text x="222" y="132">waiting for a response</text>
+      <text x="394" y="132">something to show</text>
+      <text x="566" y="132">the normal path</text>
+      <text x="222" y="254">nothing arrived</text>
+      <text x="394" y="254">something broke</text>
+      <text x="566" y="254">try again</text>
+    </g>
+  </g>
+
+  <g font-family="monospace" font-size="9" fill="#5f574a" letter-spacing="1.2">
+    <text x="28" y="330">NOTES</text>
+  </g>
+  <path d="M28 342h704" stroke="#d7cdbc"/>
+  <g font-family="Georgia, serif" font-size="13" fill="#17130e">
+    <text x="28" y="368">A state diagram is a record of what was seen, not a claim about the code.</text>
+    <text x="28" y="390">Name the trigger, the visible change, and the path back. Leave the rest open.</text>
+  </g>
+  <g font-family="monospace" font-size="8" fill="#5f574a">
+    <text x="28" y="424">SOLID / OBSERVED</text>
+    <text x="140" y="424">COBALT / INFERRED</text>
+    <text x="302" y="424">DASHED / UNKNOWN</text>
+  </g>
+  <path d="M410 420h34" stroke="#5f574a" stroke-dasharray="3 3"/>
+</svg>

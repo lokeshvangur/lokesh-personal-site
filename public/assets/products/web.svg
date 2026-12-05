@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <rect width="760" height="460" fill="#f8f5f9"/>
+  <rect width="760" height="38" fill="#e9e0eb"/>
+  <g fill="#92829b"><circle cx="17" cy="19" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="41" cy="19" r="3"/></g>
+  <rect x="219" y="9" width="322" height="20" rx="4" fill="#f7f1f7"/>
+  <text x="380" y="23" fill="#5e4d69" text-anchor="middle" font-family="monospace" font-size="10">Browser interface study</text>
+  <rect x="0" y="38" width="158" height="422" fill="#f0e9f2"/>
+  <path d="M158 38v422m0-369h602" stroke="#decee3"/>
+  <g font-family="system-ui,sans-serif" fill="#3a2947">
+    <rect x="14" y="54" width="22" height="22" rx="4" fill="#634180"/>
+    <path d="M20 61h10m-10 4h10m-10 4h6" fill="none" stroke="#f8f5f9"/>
+    <text x="45" y="69" font-size="12" font-weight="650">Document desk</text>
+    <text x="16" y="119" font-size="10" letter-spacing="1.2">DOCUMENTS</text>
+    <rect x="10" y="134" width="138" height="29" rx="4" fill="#e1d3e8"/>
+    <g font-size="11">
+      <text x="21" y="153">Working draft</text><text x="21" y="185">References</text><text x="21" y="217">Notes</text>
+      <text x="182" y="69">Documents / Working draft</text>
+      <text x="733" y="69" text-anchor="end" letter-spacing="1">SAMPLE</text>
+    </g>
+    <rect x="223" y="119" width="472" height="312" fill="#fff" stroke="#e5dbe9"/>
+    <text x="253" y="162" font-size="10" letter-spacing="1.4" fill="#755487">DOCUMENT / DRAFT</text>
+    <text x="252" y="200" font-family="Georgia,serif" font-size="35">Working draft</text>
+    <text x="253" y="232" font-size="12">Collect the notes, then turn them into a document.</text>
+    <path d="M253 256h390m-390 13h367m-367 13h382" fill="none" stroke="#c0aec9"/>
+    <rect x="253" y="304" width="411" height="66" rx="4" fill="#ede5f5"/>
+    <path d="M268 318v36" fill="none" stroke="#8552a4" stroke-width="2"/>
+    <text x="280" y="333" font-size="12" font-weight="620">A note to revisit</text>
+    <text x="280" y="351" font-size="11">Keep related material next to the draft.</text>
+    <path d="M253 395h271" fill="none" stroke="#c0aec9"/>
+  </g>
+</svg>

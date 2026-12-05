@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <rect width="760" height="460" fill="#f4efe5"/>
+  <g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#5f574a">
+    <text x="28" y="34">RELEASE / WHAT CHANGED</text>
+    <text x="732" y="34" text-anchor="end">ILLUSTRATIVE</text>
+  </g>
+  <path d="M28 48h704" stroke="#d7cdbc"/>
+
+  <g font-family="monospace" font-size="9" fill="#5f574a" letter-spacing="1.2">
+    <text x="38" y="82">BEFORE / 1.4</text>
+    <text x="722" y="82" text-anchor="end">AFTER / 1.5</text>
+  </g>
+
+  <g>
+    <rect x="38" y="96" width="304" height="250" fill="#fbf8f1" stroke="#17130e" stroke-width="1.2"/>
+    <rect x="38" y="96" width="304" height="26" fill="#ece4d5"/>
+    <circle cx="52" cy="109" r="2.5" fill="#5f574a"/>
+    <circle cx="62" cy="109" r="2.5" fill="#5f574a"/>
+    <circle cx="72" cy="109" r="2.5" fill="#5f574a"/>
+    <rect x="418" y="96" width="304" height="250" fill="#fbf8f1" stroke="#17130e" stroke-width="1.2"/>
+    <rect x="418" y="96" width="304" height="26" fill="#e2e4f8"/>
+    <circle cx="432" cy="109" r="2.5" fill="#1f3fd0"/>
+    <circle cx="442" cy="109" r="2.5" fill="#1f3fd0"/>
+    <circle cx="452" cy="109" r="2.5" fill="#1f3fd0"/>
+  </g>
+
+  <g font-family="Georgia, serif" fill="#17130e">
+    <text x="58" y="150" font-size="16">Workspace</text>
+    <text x="438" y="150" font-size="16">Workspace</text>
+  </g>
+  <g font-family="monospace" font-size="8" fill="#5f574a">
+    <text x="58" y="165">A QUIET SUMMARY</text>
+    <text x="438" y="165">A QUIET SUMMARY</text>
+  </g>
+
+  <g fill="#dcd4c5">
+    <rect x="58" y="180" width="180" height="7"/>
+    <rect x="58" y="194" width="150" height="7"/>
+    <rect x="58" y="208" width="196" height="7"/>
+    <rect x="58" y="222" width="120" height="7"/>
+  </g>
+  <g fill="#dcd4c5">
+    <rect x="438" y="180" width="180" height="7"/>
+    <rect x="438" y="194" width="150" height="7"/>
+  </g>
+  <g fill="#8294f4">
+    <rect x="438" y="208" width="196" height="7"/>
+    <rect x="438" y="222" width="120" height="7"/>
+  </g>
+  <g fill="#dcd4c5">
+    <rect x="58" y="248" width="244" height="38"/>
+    <rect x="58" y="294" width="244" height="38"/>
+    <rect x="438" y="248" width="244" height="38"/>
+    <rect x="438" y="294" width="244" height="38"/>
+  </g>
+  <g fill="#ece4d5">
+    <rect x="58" y="248" width="244" height="38"/>
+    <rect x="58" y="294" width="244" height="38"/>
+    <rect x="438" y="294" width="244" height="38"/>
+  </g>
+  <rect x="438" y="248" width="244" height="38" fill="#e2e4f8"/>
+  <g font-family="monospace" font-size="8" fill="#17130e">
+    <text x="68" y="270">A SETTING YOU CANNOT UNDO</text>
+    <text x="68" y="316">A SEARCH THAT FORGETS</text>
+    <text x="448" y="270">A SETTING THAT EXPLAINS ITSELF</text>
+    <text x="448" y="316">A SEARCH THAT REMEMBERS</text>
+  </g>
+
+  <path d="M350 221h56" stroke="#1f3fd0" stroke-width="1.4"/>
+  <path d="M400 215l8 6-8 6" fill="none" stroke="#1f3fd0" stroke-width="1.4"/>
+  <g font-family="monospace" font-size="9" fill="#1f3fd0">
+    <text x="352" y="208">CHANGE</text>
+  </g>
+
+  <g font-family="monospace" font-size="9" fill="#5f574a" letter-spacing="1.2">
+    <text x="28" y="380">LEGEND</text>
+  </g>
+  <path d="M28 392h704" stroke="#d7cdbc"/>
+  <g font-family="monospace" font-size="8" fill="#17130e">
+    <text x="28" y="416">UNCHANGED</text>
+    <text x="160" y="416">REMOVED</text>
+    <text x="276" y="416">ADDED</text>
+    <text x="392" y="416">INFERRED</text>
+  </g>
+  <g>
+    <rect x="110" y="409" width="32" height="8" fill="#dcd4c5"/>
+    <rect x="232" y="409" width="32" height="8" fill="#ece4d5" stroke="#5f574a" stroke-dasharray="2 2"/>
+    <rect x="338" y="409" width="32" height="8" fill="#8294f4"/>
+    <rect x="470" y="409" width="32" height="8" fill="#1f3fd0"/>
+  </g>
+</svg>

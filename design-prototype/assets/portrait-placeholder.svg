@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="200" viewBox="0 0 150 200">
+  <title>Personal portrait placeholder</title>
+  <style>
+    .paper { fill: #d9cbb7; } .edge { stroke: #a89b87; } .label { fill: #655744; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #514637; } .edge { stroke: #7e705b; } .label { fill: #eee0c9; }
+    }
+  </style>
+  <rect class="paper" width="150" height="200"/>
+  <rect class="edge" x="12" y="12" width="126" height="176" fill="none" stroke-width="1"/>
+  <text class="label" x="75" y="104" text-anchor="middle" font-family="Georgia, serif" font-size="18">Photo</text>
+</svg>

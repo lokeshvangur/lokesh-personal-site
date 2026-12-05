@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First Website</title>
+
+  <!-- This is CSS: it controls how everything looks -->
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .card {
+      text-align: center;
+      padding: 48px 32px;
+      background: #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      max-width: 420px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #38bdf8;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7dd3fc;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- This is HTML: the actual content on the page -->
+  <div class="card">
+    <h1>👋 Hello, world!</h1>
+    <p>This is my first website. I built it on day one.</p>
+    <button onclick="sayHi()">Click me</button>
+  </div>
+
+  <!-- This is JavaScript: it makes the button do something -->
+  <script>
+    function sayHi() {
+      alert("You just ran your first JavaScript. 🎉");
+    }
+  </script>
+</body>
+</html>

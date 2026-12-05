@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <rect width="760" height="460" fill="#2b211c"/>
+  <rect width="760" height="42" fill="#3c2d26"/>
+  <g fill="#c48264"><circle cx="19" cy="21" r="4"/><circle cx="34" cy="21" r="4"/><circle cx="49" cy="21" r="4"/></g>
+  <path d="M0 94h760M393 94v366" stroke="#735242"/>
+  <g font-family="monospace">
+    <text x="380" y="26" fill="#f2d6c4" text-anchor="middle" font-size="12">Utility interface study</text>
+    <text x="21" y="73" fill="#eca98a" letter-spacing="1.2" font-size="12">SOURCE</text>
+    <text x="738" y="73" fill="#eca98a" letter-spacing="1.2" text-anchor="end" font-size="12">PREVIEW / EXAMPLE</text>
+    <g font-size="13">
+      <g fill="#c8957e">
+        <text x="21" y="133">01</text><text x="21" y="159">02</text><text x="21" y="185">03</text>
+        <text x="21" y="211">04</text><text x="21" y="237">05</text><text x="21" y="263">06</text>
+        <text x="21" y="289">07</text>
+      </g>
+      <g fill="#f1d3be">
+        <text x="60" y="133"># Sample collection</text><text x="60" y="185">## References</text>
+        <text x="60" y="211">- field-notes.md</text><text x="60" y="237">- reading-list.md</text>
+        <text x="60" y="289">## Working draft</text>
+      </g>
+    </g>
+    <rect x="417" y="117" width="316" height="230" rx="5" fill="#382922"/>
+    <text x="441" y="157" fill="#f4d8c7" font-size="18">Sample collection</text>
+    <path d="M441 177h263m-263 97h263" stroke="#735242"/>
+    <text x="441" y="203" fill="#eca98a" letter-spacing="1" font-size="11">REFERENCES</text>
+    <text x="441" y="227" fill="#f1d3be" font-size="13">field-notes.md</text>
+    <text x="441" y="250" fill="#f1d3be" font-size="13">reading-list.md</text>
+    <text x="441" y="306" fill="#eca98a" letter-spacing="1" font-size="11">WORKING DRAFT</text>
+    <text x="21" y="432" fill="#eca98a" font-size="11" letter-spacing="1">LOCAL PREVIEW</text>
+  </g>
+</svg>

@@ -1,0 +1,208 @@
+/* Aperture editor: a local, in-browser content pass.
+   The interface is deliberately quiet: one dock, one outline, no panels. */
+
+.editor-dock {
+  position: fixed;
+  right: clamp(10px, 2vw, 20px);
+  bottom: clamp(10px, 2vw, 20px);
+  z-index: 2100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  font-family: var(--mono, "Fragment Mono", "Courier New", monospace);
+  color: var(--ink, #17130e);
+}
+
+.editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  max-width: 100%;
+  border: 1px solid var(--ink, #17130e);
+  background: var(--paper, #f4efe5);
+  box-shadow: 3px 3px 0 var(--ink, #17130e);
+}
+
+.editor-bar button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--rule, #d7cdbc);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.editor-bar button:first-child {
+  border-left: 0;
+}
+
+.editor-bar button:hover:not(:disabled) {
+  color: var(--accent, #1f3fd0);
+}
+
+.editor-bar button:focus-visible {
+  outline: 2px solid var(--accent, #1f3fd0);
+  outline-offset: -3px;
+}
+
+.editor-bar button[aria-pressed="true"] {
+  background: var(--ink, #17130e);
+  color: var(--paper, #f4efe5);
+}
+
+.editor-bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.editor-bar [data-editor-action="save"] {
+  color: var(--accent, #1f3fd0);
+}
+
+.editor-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: 44px;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #5f574a);
+  white-space: nowrap;
+}
+
+.editor-status::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.editor-status[data-dirty="true"]::before {
+  background: var(--accent, #1f3fd0);
+}
+
+.editor-banner[hidden] {
+  display: none;
+}
+
+.editor-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--ink, #17130e);
+  background: var(--field, #ece4d5);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.editor-banner p {
+  margin: 0;
+  max-width: 42ch;
+}
+
+.editor-banner button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.editor-banner button:hover {
+  color: var(--accent, #1f3fd0);
+}
+
+.editor-is-active .editor-editable {
+  outline: 1px dashed rgba(31, 63, 208, 0.55);
+  outline: 1px dashed color-mix(in srgb, var(--accent, #1f3fd0) 55%, transparent);
+  outline-offset: 4px;
+  cursor: text;
+}
+
+.editor-is-active .editor-editable:hover,
+.editor-is-active .editor-editable:focus {
+  outline-style: solid;
+  outline-color: var(--accent, #1f3fd0);
+}
+
+.editor-is-active .editor-editable:focus {
+  background: color-mix(in srgb, var(--accent-soft, #e2e4f8) 40%, transparent);
+}
+
+.editor-is-active a {
+  cursor: text;
+}
+
+.editor-is-active [data-editor-was-open] > summary {
+  cursor: text;
+}
+
+@media (max-width: 640px) {
+  .editor-dock {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    align-items: stretch;
+    max-width: none;
+  }
+
+  .editor-bar {
+    justify-content: space-between;
+    box-shadow: 2px 2px 0 var(--ink, #17130e);
+  }
+
+  .editor-bar button {
+    flex: 1 1 auto;
+    padding-inline: 7px;
+    font-size: 9px;
+  }
+
+  .editor-status {
+    flex-basis: 100%;
+    min-height: 24px;
+    justify-content: center;
+    padding-inline: 4px;
+    border-bottom: 1px solid var(--rule, #d7cdbc);
+  }
+
+  .editor-banner {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-dock * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .editor-dock {
+    display: none !important;
+  }
+
+  .editor-is-active .editor-editable {
+    outline: none !important;
+    background: none !important;
+  }
+}

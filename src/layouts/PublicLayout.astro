@@ -1,0 +1,143 @@
+---
+import '../styles/home.css';
+import '../styles/interior.css';
+import { getSettings } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+import { sectionForPath, siteName, socialLinks } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  railLabel?: string;
+  railIndex?: string;
+  bodyClass?: string;
+}
+
+const { title, description, railLabel = 'Index', railIndex = '01', bodyClass = '' } = Astro.props;
+const env = Astro.locals.env;
+const settings = await getSettings(env);
+const labels = labelsFrom(settings['ui.labels']);
+const name = siteName(settings);
+const socials = socialLinks(settings);
+const current = sectionForPath(Astro.url.pathname);
+const navItems = [
+  { key: 'home', href: '/', label: labels['nav.home'], no: '01' },
+  { key: 'products', href: '/products', label: labels['nav.products'], no: '02' },
+  { key: 'research', href: '/research', label: labels['nav.research'], no: '03' },
+  { key: 'experience', href: '/experience', label: labels['nav.experience'], no: '04' },
+  { key: 'connect', href: '/connect', label: labels['nav.connect'], no: '05' },
+  { key: 'open-source', href: '/open-source', label: labels['nav.openSource'], no: '06' }
+];
+const pageTitle = title && title !== name ? `${title} — ${name}` : name;
+const metaDescription = description || settings['site.description'] || '';
+const canonical = `${Astro.url.origin}${Astro.url.pathname}`;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{pageTitle}</title>
+  {metaDescription && <meta name="description" content={metaDescription}>}
+  <link rel="canonical" href={canonical}>
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={metaDescription}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
+  <script is:inline src="/scripts/theme.js"></script>
+  <noscript><style>.menu-open,.theme-switch{display:none!important}.nojs-nav{display:flex!important}</style></noscript>
+</head>
+<body class={bodyClass}>
+  <a class="skip-link" href="#main">{labels['common.skip']}</a>
+
+  <aside class="rail" aria-label="Page">
+    <button class="menu-open" type="button" aria-label={labels['common.menu']} aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+      <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-word" aria-hidden="true">{labels['common.menu']}</span>
+    </button>
+    <div class="rail-foot" aria-hidden="true">
+      <span class="rail-index">{railIndex}</span>
+      <span class="rail-rule"><span class="rail-progress"></span></span>
+      <span class="rail-label">{railLabel}</span>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-open menu-open--compact" type="button" aria-label={labels['common.menu']} aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-word" aria-hidden="true">{labels['common.menu']}</span>
+      </button>
+      <div class="topbar-tools">
+        <button class="theme-switch" type="button" aria-label={labels['common.themeLight']} title={labels['common.themeLight']} hidden>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg>
+        </button>
+        <a class="identity" href="/">
+          <span class="identity-photo" aria-hidden="true" title={labels['home.portraitPending']}></span>
+          <span class="identity-name">{name}</span>
+          <span class="sr-only"> — {labels['nav.home']}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <nav class="nojs-nav" aria-label={labels['common.mainNavigation']}>
+      {navItems.map((item) => <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}{item.key === 'open-source' && ` ${labels['nav.openSourceSub']}`}</a>)}
+    </nav>
+  </noscript>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-name">{name}</p>
+      <p class="footer-meta">{labels['footer.meta']}</p>
+    </div>
+  </footer>
+
+  <dialog class="menu" id="site-menu" aria-labelledby="menu-title">
+    <div class="menu-rail">
+      <button class="menu-close" type="button" aria-label={labels['common.closeMenu']}>
+        <span class="close-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+      <span class="menu-rail-label" aria-hidden="true">{labels['common.menu']}</span>
+    </div>
+    <div class="menu-body">
+      <div class="menu-top">
+        <h2 class="eyebrow" id="menu-title"><span>{labels['common.index']}</span> {labels['common.navigation']}</h2>
+        <button class="theme-switch theme-switch--menu" type="button" aria-label={labels['common.themeLight']} title={labels['common.themeLight']}>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg>
+        </button>
+      </div>
+      <nav class="menu-primary" aria-label={labels['common.mainNavigation']}>
+        {navItems.map((item) => (
+          <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>
+            <span class="menu-no" aria-hidden="true">{item.no}</span>
+            <span class="menu-link">{item.label}{item.key === 'open-source' && <span class="menu-link-sub">{labels['nav.openSourceSub']}</span>}</span>
+            <span class="menu-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+      <div class="menu-lower">
+        <nav class="menu-social" aria-label="Social profiles">
+          {socials.map((social) => <a href={social.url} target="_blank" rel="me noopener noreferrer">{social.label}</a>)}
+        </nav>
+      </div>
+      <div class="menu-foot">
+        <p>{labels['footer.meta']}<br>{name}</p>
+        <p>© {new Date().getFullYear()}</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline src="/scripts/home.js"></script>
+</body>
+</html>

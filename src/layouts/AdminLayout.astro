@@ -1,0 +1,94 @@
+---
+import '../styles/home.css';
+import '../styles/admin.css';
+import { getSettings } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+import { siteName } from '../lib/site';
+import type { Owner } from '../lib/types';
+
+interface Props {
+  title: string;
+  section?: string;
+  description?: string;
+}
+
+const { title, section = '', description = '' } = Astro.props;
+const env = Astro.locals.env;
+const owner = Astro.locals.owner as Owner;
+const settings = await getSettings(env);
+const labels = labelsFrom(settings['ui.labels']);
+const name = siteName(settings);
+const path = Astro.url.pathname;
+const contentLinks = [
+  { href: '/admin', label: 'Dashboard', match: '/admin' },
+  { href: '/admin/page', label: 'Pages' },
+  { href: '/admin/product', label: 'Products' },
+  { href: '/admin/writing', label: 'Writing' },
+  { href: '/admin/experience', label: 'Experience' },
+  { href: '/admin/person', label: 'People' },
+  { href: '/admin/community', label: 'Communities' },
+  { href: '/admin/repository', label: 'Repositories' },
+  { href: '/admin/contribution', label: 'Contributions' }
+];
+const siteLinks = [
+  { href: '/admin/media', label: 'Media' },
+  { href: '/admin/settings', label: 'Settings' }
+];
+const isCurrent = (href: string, match?: string) => match ? path === match : path === href || path.startsWith(`${href}/`);
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{title} · Admin · {name}</title>
+  <link rel="icon" href="data:,">
+  <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
+  <script is:inline src="/scripts/theme.js"></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="admin-shell">
+    <aside class="admin-side" aria-label="Admin navigation">
+      <div class="admin-brand">
+        <a href="/admin"><span class="admin-brand-mark" aria-hidden="true">A</span><span><b>Aperture</b><small>Private studio</small></span></a>
+      </div>
+      <nav class="admin-nav" aria-label="Content">
+        <p class="admin-nav-label">Content</p>
+        {contentLinks.map((link) => <a href={link.href} aria-current={isCurrent(link.href, link.match) ? 'page' : undefined}>{link.label}</a>)}
+        <p class="admin-nav-label">Site</p>
+        {siteLinks.map((link) => <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+      <div class="admin-side-foot">
+        <p>{owner?.login}</p>
+        <p>{name}</p>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <div>
+          <p class="admin-kicker">{section || 'Private studio'}</p>
+          <h1>{title}</h1>
+          {description && <p class="admin-sub">{description}</p>}
+        </div>
+        <div class="admin-tools">
+          <button class="theme-switch" type="button" aria-label={labels['common.themeLight']} title={labels['common.themeLight']} hidden>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg>
+          </button>
+          <a class="admin-button admin-button--quiet" href="/" target="_blank" rel="noopener">View site ↗</a>
+          <form action="/auth/logout" method="post"><button class="admin-button admin-button--quiet" type="submit">Sign out</button></form>
+        </div>
+      </header>
+
+      <main class="admin-content" id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+  </div>
+</body>
+</html>

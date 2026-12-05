@@ -1,0 +1,135 @@
+---
+import RichTextEditor from './RichTextEditor';
+import { mediaUrl } from '../lib/content';
+import type { ContentItem, MediaItem } from '../lib/types';
+import type { EntryType } from '../lib/schemas';
+
+interface Props {
+  definition: EntryType;
+  entry: ContentItem | null;
+  media: MediaItem[];
+}
+
+const { definition, entry, media } = Astro.props;
+const data = entry?.data ?? {};
+const value = (name: string): string => {
+  const item = data[name];
+  return typeof item === 'string' ? item : '';
+};
+const urlValue = (name: string): string => {
+  const item = data[name];
+  return typeof item === 'string' ? item : '';
+};
+const arrayValue = (name: string): string[] => Array.isArray(data[name]) ? (data[name] as string[]) : [];
+const checked = (name: string): boolean => data[name] === true;
+const dateValue = (name: string): string => value(name).slice(0, 10);
+const mediaOptions = media;
+---
+
+<form class="entry-form" method="post" action="/api/content/save">
+  {entry && <input type="hidden" name="id" value={entry.id}>}
+  <input type="hidden" name="type" value={definition.key}>
+  {definition.key === 'page' && <input type="hidden" name="slug" value={entry?.slug ?? ''}>}
+
+  <div class="admin-card admin-card--flat">
+    <div class="admin-grid">
+      <div class="admin-field admin-field--full">
+        <label for="entry-title">Title / heading</label>
+        <input id="entry-title" name="title" type="text" value={entry?.title ?? ''} required>
+      </div>
+
+      {definition.key !== 'page' && (
+        <div class="admin-field">
+          <label for="entry-slug">URL slug</label>
+          <input id="entry-slug" name="slug" type="text" value={entry?.slug ?? ''} placeholder="lowercase-with-dashes">
+          <small>Leave empty to generate it from the title.</small>
+        </div>
+      )}
+
+      <div class="admin-field">
+        <label>Status</label>
+        <span class="admin-status admin-status--published" style="justify-self: start;">{entry?.status ?? 'draft'}</span>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      {definition.fields.map((field) => (
+        <div class={`admin-field${field.type === 'textarea' || field.type === 'media-many' || field.type === 'lines' ? ' admin-field--full' : ''}`}>
+          {field.type === 'checkbox' ? (
+            <label class="admin-check">
+              <input type="checkbox" name={`field_${field.name}`} checked={checked(field.name)}>
+              {field.label}
+            </label>
+          ) : field.type === 'media' ? (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <select id={`field-${field.name}`} name={`field_${field.name}`}>
+                <option value="">None</option>
+                {mediaOptions.map((item) => <option value={item.id} selected={value(field.name) === item.id}>{item.filename}</option>)}
+              </select>
+              {mediaOptions.length === 0 && <small>No media yet. <a href="/admin/media">Upload an image</a>.</small>}
+              {value(field.name) && <img src={mediaUrl(mediaOptions.find((item) => item.id === value(field.name)))} alt="" style="max-width: 160px; height: auto; margin-top: 6px; border: 1px solid var(--rule);">}
+            </>
+          ) : field.type === 'media-many' ? (
+            <>
+              <span class="admin-field-label">{field.label}</span>
+              {mediaOptions.length ? (
+                <div class="media-choices">
+                  {mediaOptions.map((item) => (
+                    <label class="media-choice">
+                      <input type="checkbox" name={`field_${field.name}`} value={item.id} checked={arrayValue(field.name).includes(item.id)}>
+                      <img src={mediaUrl(item)} alt="">
+                      <span>{item.filename}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : <small>No media yet. <a href="/admin/media">Upload images</a>.</small>}
+            </>
+          ) : field.type === 'select' ? (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <select id={`field-${field.name}`} name={`field_${field.name}`} required={field.required}>
+                {field.options?.map((option) => <option value={option.value} selected={value(field.name) === option.value}>{option.label}</option>)}
+              </select>
+            </>
+          ) : field.type === 'textarea' ? (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <textarea id={`field-${field.name}`} name={`field_${field.name}`} rows="4">{value(field.name)}</textarea>
+            </>
+          ) : field.type === 'lines' ? (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <textarea id={`field-${field.name}`} name={`field_${field.name}`} rows="4">{arrayValue(field.name).join('\n')}</textarea>
+              {field.help && <small>{field.help}</small>}
+            </>
+          ) : field.type === 'date' ? (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <input id={`field-${field.name}`} name={`field_${field.name}`} type="date" value={dateValue(field.name)}>
+            </>
+          ) : (
+            <>
+              <label for={`field-${field.name}`}>{field.label}</label>
+              <input id={`field-${field.name}`} name={`field_${field.name}`} type={field.type === 'url' ? 'url' : 'text'} value={field.type === 'url' ? urlValue(field.name) : value(field.name)} required={field.required}>
+              {field.help && <small>{field.help}</small>}
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+
+    {definition.hasBody && (
+      <div class="admin-field admin-field--full" style="margin-top: 20px;">
+        <span class="admin-field-label">{definition.bodyLabel}</span>
+        <RichTextEditor client:load name="body" value={JSON.stringify(entry?.body ?? { type: 'doc', content: [] })} placeholder={`Write the ${definition.bodyLabel.toLowerCase()}…`} />
+      </div>
+    )}
+
+    <div class="admin-actions">
+      <button class="admin-button" type="submit" name="action" value="save">{entry?.status === 'published' ? 'Save changes' : 'Save draft'}</button>
+      {entry?.status !== 'published' && <button class="admin-button admin-button--quiet" type="submit" name="action" value="publish">Publish</button>}
+      {entry?.status === 'published' && <button class="admin-button admin-button--quiet" type="submit" name="action" value="unpublish">Unpublish</button>}
+    </div>
+  </div>
+</form>

@@ -1,0 +1,119 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import '../styles/app.css';
+import '../styles/connect.css';
+import { getPage, getSettings, listPublished } from '../lib/content';
+import { labelsFrom } from '../lib/labels';
+import { socialLinks, stringValue, previewRequested } from '../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const [page, settings, people, communities] = await Promise.all([
+  getPage(env, 'connect', preview),
+  getSettings(env),
+  listPublished(env, 'person'),
+  listPublished(env, 'community')
+]);
+const labels = labelsFrom(settings['ui.labels']);
+const deck = page ? stringValue(page.data, 'deck', '') : '';
+const note = page ? stringValue(page.data, 'note', '') : '';
+const socials = socialLinks(settings);
+const emailPublic = settings['site.email_public'] === 'true';
+const handle = (url: string) => {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean);
+    return parts.length ? `@${parts[parts.length - 1]}` : labels['connect.profileFallback'];
+  } catch {
+    return 'profile';
+  }
+};
+---
+
+<PublicLayout title={page?.title || labels['nav.connect']} description={deck} railLabel={labels['nav.connect']} bodyClass="interior-page">
+  <main class="interior-main" id="main" tabindex="-1">
+    <header class="in-masthead" data-rail-label={labels['nav.connect']}>
+      <p class="eyebrow"><span>05</span> {labels['nav.connect']}</p>
+      <h1 class="in-title">{page?.title || labels['nav.connect']}</h1>
+      <div class="in-masthead-foot">
+        <p class="in-deck">{deck}</p>
+        <div class="in-meta">
+          <span>{socials.length} {labels['common.channels']}</span>
+          {note && <span>{note}</span>}
+        </div>
+      </div>
+    </header>
+
+    <section class="in-section cn-message" aria-labelledby="direct-title" data-rail-label={labels['connect.direct']}>
+      <header class="in-section-head">
+        <h2 id="direct-title">{labels['connect.direct']}</h2>
+        <p class="in-section-note">The quickest way is a message on one of these platforms.</p>
+      </header>
+      <aside class="cn-direct" style="margin-top: 28px;">
+        <ul>
+          {socials.map((social) => (
+            <li><a href={social.url} target="_blank" rel="me noopener noreferrer">{social.label} <span>{handle(social.url)}</span></a></li>
+          ))}
+          {emailPublic && settings['site.email'] && (
+            <li><a href={`mailto:${settings['site.email']}`}>Email <span>{settings['site.email']}</span></a></li>
+          )}
+        </ul>
+        <p class="in-placeholder">{labels['connect.message']}</p>
+      </aside>
+    </section>
+
+    <section class="in-section cn-people" aria-labelledby="people-title" data-rail-label={labels['connect.people']}>
+      <header class="in-section-head">
+        <h2 id="people-title">{labels['connect.people']}</h2>
+        <p class="in-section-note">{note}</p>
+      </header>
+
+      {people.length || communities.length ? (
+        <div class="cn-groups">
+          <section aria-labelledby="friends-title">
+            <h3 class="cn-group-title" id="friends-title">{labels['connect.friends']}</h3>
+            <ul class="cn-directory">
+              {people.map((person, index) => (
+                <li class="cn-person">
+                  <span class="cn-person-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="cn-person-name">{person.title}</span>
+                    <span class="cn-person-note">{stringValue(person.data, 'relationship')}{stringValue(person.data, 'relationship') && stringValue(person.data, 'note') ? ' · ' : ''}{stringValue(person.data, 'note')}</span>
+                  </span>
+                  {typeof person.data.url === 'string' && person.data.url
+                    ? <a class="cn-person-link" href={person.data.url} target="_blank" rel="noopener noreferrer">{labels['connect.profile']}</a>
+                    : <span class="cn-person-link">{labels['connect.linkPending']}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="communities-title">
+            <h3 class="cn-group-title" id="communities-title">{labels['connect.communities']}</h3>
+            <ul class="cn-directory">
+              {communities.map((community, index) => (
+                <li class="cn-person">
+                  <span class="cn-person-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="cn-person-name">{community.title}</span>
+                    <span class="cn-person-note">{stringValue(community.data, 'note')}</span>
+                  </span>
+                  {typeof community.data.url === 'string' && community.data.url
+                    ? <a class="cn-person-link" href={community.data.url} target="_blank" rel="noopener noreferrer">{labels['connect.visit']}</a>
+                    : <span class="cn-person-link">{labels['connect.linkPending']}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-no" aria-hidden="true">00</p>
+          <div>
+            <h3>{labels['connect.empty']}</h3>
+            <p>{note}</p>
+          </div>
+        </div>
+      )}
+    </section>
+  </main>
+</PublicLayout>

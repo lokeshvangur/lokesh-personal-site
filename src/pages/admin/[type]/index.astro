@@ -1,0 +1,45 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { listContent } from '../../../lib/content';
+import { entryTypes } from '../../../lib/schemas';
+import { formatDate } from '../../../lib/site';
+
+const env = Astro.locals.env;
+const type = Astro.params.type ?? '';
+const definition = entryTypes[type];
+if (!definition) return new Response('Not found', { status: 404 });
+const entries = await listContent(env, type, { includeArchived: true });
+---
+
+<AdminLayout title={definition.label} section="Content" description={definition.description}>
+  {definition.fixed
+    ? null
+    : <div class="admin-tools" style="margin-top: 20px;"><a class="admin-button" href={`/admin/${type}/new`}>New {definition.singular.toLowerCase()}</a></div>}
+
+  {entries.length ? (
+    <ul class="admin-list">
+      {entries.map((entry) => (
+        <li>
+          <a href={`/admin/${type}/${entry.id}`}>
+            <strong>{entry.title || 'Untitled'}</strong>
+            <small>/{entry.slug} · updated {formatDate(entry.updated_at)}</small>
+          </a>
+          <span class={`admin-status${entry.status === 'published' ? ' admin-status--published' : ''}`}>{entry.status}</span>
+          {definition.fixed
+            ? <span class="admin-order"><a class="admin-button admin-button--quiet" href={`/admin/${type}/${entry.id}`}>Edit</a></span>
+            : (
+              <form class="admin-order" method="post" action="/api/content/reorder">
+                <input type="hidden" name="id" value={entry.id}>
+                <input type="hidden" name="type" value={type}>
+                <input type="hidden" name="redirect" value={`/admin/${type}`}>
+                <button type="submit" name="direction" value="-1" aria-label={`Move ${entry.title} up`}>↑</button>
+                <button type="submit" name="direction" value="1" aria-label={`Move ${entry.title} down`}>↓</button>
+              </form>
+            )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="admin-empty">Nothing here yet.</p>
+  )}
+</AdminLayout>

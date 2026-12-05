@@ -1,0 +1,17 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import EntryForm from '../../../components/EntryForm.astro';
+import { listMedia } from '../../../lib/content';
+import { entryTypes } from '../../../lib/schemas';
+
+const env = Astro.locals.env;
+const type = Astro.params.type ?? '';
+const definition = entryTypes[type];
+if (!definition || definition.fixed) return new Response('Not found', { status: 404 });
+const media = await listMedia(env);
+---
+
+<AdminLayout title={`New ${definition.singular.toLowerCase()}`} section={definition.label} description={definition.description}>
+  <a class="text-link" href={`/admin/${type}`}>← {definition.label}</a>
+  <EntryForm definition={definition} entry={null} media={media} />
+</AdminLayout>

@@ -1,0 +1,48 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import '../../styles/app.css';
+import { getContentBySlug, getSettings } from '../../lib/content';
+import { labelsFrom } from '../../lib/labels';
+import { collectionByKey } from '../../lib/collections';
+import { renderTiptap } from '../../lib/render';
+import { formatDate, resolveMediaUrl, stringValue, previewRequested } from '../../lib/site';
+
+const env = Astro.locals.env;
+const preview = previewRequested(Astro.url, Astro.locals.owner);
+const { slug } = Astro.params;
+const entry = slug ? await getContentBySlug(env, 'writing', slug, preview) : null;
+if (!entry) return new Response('Entry not found', { status: 404 });
+const settings = await getSettings(env);
+const labels = labelsFrom(settings['ui.labels']);
+const collection = collectionByKey(String(entry.data.collection ?? ''));
+const cover = await resolveMediaUrl(env, entry.data.cover);
+const excerpt = stringValue(entry.data, 'excerpt');
+---
+
+<PublicLayout title={entry.title} description={excerpt} railLabel={labels['nav.research']} bodyClass="interior-page">
+  <main class="article-main" id="main" tabindex="-1">
+    <header class="article-head">
+      <p class="eyebrow"><span>03</span> {labels['nav.research']}{collection ? ` / ${collection.title}` : ''}</p>
+      <h1 class="article-title">{entry.title}</h1>
+      {excerpt && <p class="in-deck" style="margin-top: 24px;">{excerpt}</p>}
+      <div class="article-meta">
+        {collection && <a href={`/research/${collection.slug}`}>{collection.title}</a>}
+        <span>{formatDate(stringValue(entry.data, 'date') || entry.published_at)}</span>
+        <span>{labels['research.longForm']}</span>
+      </div>
+    </header>
+
+    {cover && (
+      <figure class="article-cover">
+        <img src={cover} alt={`${entry.title} cover`} width="1200" height="800">
+      </figure>
+    )}
+
+    <div class="article-body prose" set:html={renderTiptap(entry.body)} />
+
+    <footer class="article-foot">
+      <a class="text-link" href={collection ? `/research/${collection.slug}` : '/research'}>← {collection?.title || labels['common.allResearch']}</a>
+      <a class="text-link" href="/research">{labels['common.allResearch']}</a>
+    </footer>
+  </main>
+</PublicLayout>

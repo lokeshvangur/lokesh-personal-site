@@ -1,0 +1,373 @@
+/* Aperture / Connect: one message box, one directory. */
+
+.cn-compose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.55fr);
+  gap: var(--in-gap);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+/* ── Composer ───────────────────────────────────────────── */
+
+.cn-form {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.cn-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.cn-channels legend {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cn-channel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cn-channel input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cn-channel:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cn-channel:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cn-channel:hover {
+  border-color: var(--accent);
+}
+
+.no-js .cn-channels {
+  display: none;
+}
+
+.cn-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.cn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cn-field + .cn-field {
+  margin-top: 18px;
+}
+
+.cn-fields .cn-field + .cn-field {
+  margin-top: 0;
+}
+
+.cn-field label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cn-field label span {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.cn-field input,
+.cn-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.cn-field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.cn-field input:focus-visible,
+.cn-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cn-count {
+  align-self: flex-end;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.cn-submit {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cn-submit:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.cn-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cn-status {
+  max-width: 42ch;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.cn-status:empty {
+  display: none;
+}
+
+.cn-form .in-placeholder {
+  margin-top: 16px;
+}
+
+/* ── Direct links ──────────────────────────────────────── */
+
+.cn-direct {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.cn-direct h3 {
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.cn-direct ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-direct li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.cn-direct a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.cn-direct a span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cn-direct a:hover {
+  color: var(--accent);
+}
+
+.cn-direct a:hover span {
+  color: var(--accent);
+}
+
+.cn-direct .in-placeholder {
+  margin-top: 12px;
+}
+
+/* ── People and communities ───────────────────────────── */
+
+.cn-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--in-gap);
+  margin-top: clamp(26px, 4vw, 44px);
+}
+
+.cn-group-title {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cn-directory {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-person {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cn-person-no {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.cn-person-name {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cn-person-note {
+  display: block;
+  max-width: 32ch;
+  margin-top: 5px;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.cn-person-link {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .cn-compose-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.6fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .cn-compose-grid,
+  .cn-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cn-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cn-fields .cn-field + .cn-field {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .cn-channel {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 9px;
+    font-size: 9px;
+  }
+
+  .cn-person {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .cn-person-link {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+
+  .cn-submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-channel,
+  .cn-submit {
+    transition: none;
+  }
+}
+
+@media print {
+  .cn-form,
+  .cn-direct {
+    break-inside: avoid;
+  }
+}
