@@ -1,0 +1,96 @@
+---
+interface Props { labels: Record<string,string>; email: string }
+const { labels: l, email } = Astro.props;
+const inquiry = (subject: string) => 'mailto:' + email + '?subject=' + encodeURIComponent(subject);
+---
+<section id="proof" tabindex="-1" aria-labelledby="proof-title" data-rail-label={l['proof.label']}>
+  <div class="section-head">
+    <p class="eyebrow"><span>02</span> {l['proof.label']}</p>
+    <span class="lab-meta">{l['proof.kind']}</span>
+  </div>
+  <div class="lab-grid">
+    <div>
+      <h2 id="proof-title">{l['proof.title']}</h2>
+      <p class="lab-body">{l['proof.description']}</p>
+      <p class="lab-body">{l['proof.method']}</p>
+    </div>
+    <div class="lab-console">
+      <div class="lab-top"><span class="lab-meta">{l['proof.outcomes']}</span><b><span data-count>0</span> / 10</b></div>
+      <div data-rows aria-hidden="true"></div>
+      <div class="lab-report" aria-live="polite" aria-atomic="true">
+        <p data-summary>{l['proof.prompt']}</p>
+        <p data-audit class="lab-meta"></p>
+      </div>
+      <button type="button" data-run hidden
+        data-repair={l['proof.repair']} data-retry={l['proof.retry']} data-reset={l['proof.reset']}>{l['proof.start']}</button>
+      <noscript>Record 07 fails. Retrying that record restores all ten destinations. Replaying it adds no duplicate.</noscript>
+    </div>
+  </div>
+  {email && <div id="contact" class="lab-grid">
+    <div><h3>{l['proof.contact']}</h3><p class="lab-body">{l['proof.request']}</p></div>
+    <div class="lab-address">
+      <a href={inquiry('Workflow review')}>{email}</a>
+      <a class="text-link" href={inquiry('Integration partnership')}>{l['proof.partner']}</a>
+    </div>
+  </div>}
+</section>
+<script is:inline>
+(() => {
+  const root = document.getElementById('proof');
+  const run = root.querySelector('[data-run]');
+  const start = run.textContent;
+  const prompt = root.querySelector('[data-summary]').textContent;
+  const expected = Array.from({length:10}, (_,i)=>i%2 ? 'West' : 'East');
+  const records = new Map();
+  const cells = expected.map((_,i)=>{
+    const cell = document.createElement('div');
+    cell.dataset.id = String(i+1).padStart(2,'0');
+    root.querySelector('[data-rows]').append(cell);
+    return cell;
+  });
+  function write(id, destination) {
+    if (records.has(id)) return false;
+    records.set(id, destination);
+    return true;
+  }
+  let step = 0;
+  function render(message, detail) {
+    let correct = 0;
+    cells.forEach((cell,i)=>{
+      const value = records.get(i+1);
+      const ok = value === expected[i];
+      if (ok) correct++;
+      cell.dataset.state = ok ? 'ok' : step ? 'missing' : 'idle';
+      cell.textContent = ok ? (value==='East'?'E →':'← W') : step ? '×' : '·';
+    });
+    root.querySelector('[data-count]').textContent = correct;
+    root.querySelector('[data-summary]').textContent = message;
+    root.querySelector('[data-audit]').textContent = detail;
+    run.textContent = [start,run.dataset.repair,run.dataset.retry,run.dataset.reset][step];
+  }
+  function reset() {
+    records.clear();
+    step=0;
+    render(prompt,'Odd → East  /  Even → West');
+  }
+  run.addEventListener('click',()=>{
+    if(step===3) return reset();
+    if(step===0){
+      const batch = Array.from({length:10},(_,i)=>({id:i+1,status:i===6?422:200}));
+      for(const row of batch) if(row.status===200) write(row.id,row.id%2?'East':'West');
+      const gaps = batch.filter(row=>!records.has(row.id));
+      step=1;
+      render('Record 0'+gaps[0].id+' never reached East. A batch response alone would have missed it.',
+        'HTTP 207  /  '+gaps.length+' rejected  /  item status 422');
+    } else {
+      const added=write(7,'East');
+      step++;
+      render(added?'Record 07 reached East. The other nine stayed in place.':
+        'The second retry found the existing ID and skipped the write.',
+        'Retry '+(step-1)+'  /  '+Number(added)+' added  /  '+records.size+' unique IDs');
+    }
+  });
+  reset();
+  run.hidden=false;
+})();
+</script>
