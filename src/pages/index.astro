@@ -1,6 +1,9 @@
 ---
 import PublicLayout from '../layouts/PublicLayout.astro';
 import '../styles/app.css';
+import '../styles/proof.css';
+import RoutingProof from '../components/RoutingProof.astro';
+import RoutePlate from '../components/RoutePlate.astro';
 import { getPage, getSettings, listPublished } from '../lib/content';
 import { labelsFrom } from '../lib/labels';
 import { renderTiptap } from '../lib/render';
@@ -24,10 +27,26 @@ const withMedia = await Promise.all(products.map(async (product) => {
 const biography = page ? renderTiptap(page.body) : '';
 const deck = page ? stringValue(page.data, 'deck', settings['site.tagline'] ?? '') : settings['site.tagline'] ?? '';
 const intro = page ? stringValue(page.data, 'intro', '') : '';
+const publicEmail = String(labels['proof.email'] || "").trim();
+const email = /^[a-z0-9._+-]+@lokeshvangur[.]com$/i.test(publicEmail) ? publicEmail : '';
+const opening = deck === 'Software builder.' ? labels['proof.deck'] : deck;
+const lead = intro === 'I build software products and write about the process.' ? labels['proof.intro'] : intro;
 const bioOpening = settings['site.description'] || deck;
+const description = [opening, lead].filter(Boolean).join(' ') || bioOpening;
+const home = 'https://lokeshvangur.com/';
+const identity = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: home, description,
+  mainEntity: {
+    '@type': 'Person', name, url: home, email: email || undefined,
+    sameAs: socials.map(link => link.url).filter(url => url.startsWith('https://')),
+    subjectOf: { '@type': 'CreativeWork', name: labels['proof.title'],
+      url: home + '#proof', description: labels['proof.description'] }
+  }
+};
 ---
 
-<PublicLayout title={name} description={settings['site.description']} railLabel={labels['home.introduction']}>
+<PublicLayout title={name} description={description} railLabel={labels['home.introduction']}>
+  {!preview && <script type="application/ld+json" is:inline set:html={JSON.stringify(identity).replace(/</g, '\\u003c')} />}
   <main id="main" tabindex="-1">
     <section class="cover" aria-labelledby="cover-title" data-rail-label={labels['home.introduction']}>
       <div class="cover-grid">
@@ -37,17 +56,21 @@ const bioOpening = settings['site.description'] || deck;
         </div>
 
         <div class="cover-lede" data-reveal style="--delay: 120ms">
-          <p>{deck}</p>
-          {intro && <p>{intro}</p>}
+          <p>{opening}</p>
+          {lead && <p>{lead}</p>}
+          <div class="cover-actions">
+            <a href="#proof">{labels['proof.demo']}</a>
+            {email && <a href={`mailto:${email}`}>{email}</a>}
+          </div>
         </div>
 
         <figure class="frontispiece" data-reveal style="--delay: 240ms">
-          <div class="plate plate--portrait" role="img" aria-label={labels['home.portraitPending']}>
+          <div class="plate plate--portrait" role="img" aria-label={portrait ? name : labels['proof.caption']}>
             {portrait
               ? <img class="plate-image" src={portrait} alt={name} width="800" height="1000">
-              : <><span class="plate-mark" aria-hidden="true">+</span><span class="plate-text">{labels['home.portraitPending']}</span><span class="plate-no" aria-hidden="true">01</span></>}
+              : <RoutePlate />}
           </div>
-          <figcaption>{portrait ? name : `${labels['home.figure']} — ${labels['home.portraitPending']}`}</figcaption>
+          <figcaption>{portrait ? name : labels['proof.caption']}</figcaption>
         </figure>
 
         <div class="cover-social" data-reveal style="--delay: 360ms">
@@ -58,9 +81,11 @@ const bioOpening = settings['site.description'] || deck;
       </div>
     </section>
 
+    <RoutingProof labels={labels} email={email} />
+
     <section class="biography" aria-labelledby="bio-title" data-rail-label={labels['home.biography']}>
       <div class="section-head" data-reveal>
-        <p class="eyebrow"><span>02</span> {labels['home.biography']}</p>
+        <p class="eyebrow"><span>03</span> {labels['home.biography']}</p>
       </div>
       <div class="bio-grid">
         <div class="bio-copy">
@@ -81,7 +106,7 @@ const bioOpening = settings['site.description'] || deck;
     <section class="products" aria-labelledby="products-title" data-rail-label={labels['nav.products']}>
       <div class="products-head" data-reveal>
         <div>
-          <p class="eyebrow"><span>03</span> {labels['home.selectedWork']}</p>
+          <p class="eyebrow"><span>04</span> {labels['home.selectedWork']}</p>
           <h2 id="products-title">{labels['nav.products']}</h2>
         </div>
         <div class="products-meta">
