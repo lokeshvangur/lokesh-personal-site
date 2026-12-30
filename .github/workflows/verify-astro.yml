@@ -1,0 +1,27 @@
+name: Verify Astro production bundle
+on:
+  push:
+    branches: [verify/astro-routing]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: ./node_modules/.bin/wrangler deploy --dry-run --keep-vars --outdir worker-bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-production
+          path: |
+            dist/
+            worker-bundle/
+          retention-days: 1
